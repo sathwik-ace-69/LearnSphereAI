@@ -1,0 +1,38 @@
+[
+  {
+    "title": "Reflection of Sound",
+    "filename": "ReflectionOfSound.png",
+    "description": "An experiment demonstrating reflection of sound using cardboard tubes, a hard plywood surface, soft wood and a stopwatch.",
+    "keywords": ["reflection", "sound", "echo", "cardboard tubes", "sound experiment"]
+  },
+  {
+    "title": "Vibration of a Rubber Band",
+    "filename": "VibrationOfRubberBand.png",
+    "description": "A stretched rubber band being plucked, showing how vibrations produce sound.",
+    "keywords": ["rubber band", "vibration", "plucking", "sound production", "vibrating object"]
+  },
+  {
+    "title": "Compression and Rarefaction",
+    "filename": "CompressionAndRefraction.png",
+    "description": "A tuning fork producing a longitudinal sound wave with regions of compression and rarefaction.",
+    "keywords": ["compression", "rarefaction", "longitudinal wave", "sound wave", "tuning fork"]
+  },
+  {
+    "title": "School Bell Vibration",
+    "filename": "SchoolBellVibration.png",
+    "description": "A school bell being struck by a hammer, showing vibrations and the sound waves produced.",
+    "keywords": ["school bell", "vibration", "hammer", "sound waves", "bell"]
+  },
+  {
+    "title": "Vocal Cords Diagram",
+    "filename": "VocalCordsDiagram.png",
+    "description": "A diagram showing air from the lungs passing through the vocal cords, causing them to vibrate and produce sound.",
+    "keywords": ["vocal cords", "human voice", "lungs", "air", "speech", "vibration"]
+  },
+  {
+    "title": "Musical Instruments Vibration Chart",
+    "filename": "MusicalInstrumentsVibrationChart.png",
+    "description": "A comparison of sound production in a sitar through vibrating strings, a flute through vibrating air, and a drum through a vibrating membrane.",
+    "keywords": ["musical instruments", "sitar", "flute", "drum", "vibrating strings", "vibrating air", "vibrating membrane"]
+  }
+]

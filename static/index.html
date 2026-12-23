@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LearnSphere AI | Your Personal AI Tutor</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <h2>🎓 LearnSphere</h2>
+        <p class="tagline">Your AI learning companion</p>
+
+        <nav>
+            <button class="active">💬 AI Tutor</button>
+            <button>📚 Study Materials</button>
+            <button>📝 Practice Quiz</button>
+            <button>📊 My Progress</button>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <header>
+            <div>
+                <h1>AI Study Tutor</h1>
+                <p>Learn smarter with your personal AI assistant.</p>
+            </div>
+        </header>
+
+        <section class="upload-section">
+            <h2>Upload your study material</h2>
+            <p>Upload a PDF chapter to start learning.</p>
+
+            <input type="file" id="pdfFile" accept=".pdf">
+            <button id="uploadBtn">Upload PDF</button>
+            <p id="uploadStatus"></p>
+        </section>
+
+        <section class="chat-section">
+            <h2>Ask your AI Tutor</h2>
+
+            <div id="chatBox">
+                <div class="message bot">
+                    Hello! Upload your study material and ask me anything.
+                </div>
+            </div>
+
+            <div class="chat-input">
+                <input
+                    type="text"
+                    id="question"
+                    placeholder="Ask a question..."
+                >
+                <button id="sendBtn">Send</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
