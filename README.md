@@ -242,3 +242,41 @@ The system embeds the question and the first 500 characters of the generated ans
 **Sathwik**
 
 LearnSphere AI — An AI-powered learning assistant built using Retrieval-Augmented Generation.
+
+## Developer Helper Scripts
+
+These small utilities are adapted from the reference AI Tutor repository and updated to use LearnSphere AI's current modules and storage format.
+
+Inspect extracted chunks from a PDF:
+
+```bash
+python -m scripts.show_chunks path/to/Sound.pdf
+```
+
+This writes a local `chunks.txt` preview so you can inspect what the retriever will actually see. The generated file is a debugging artifact and should not be committed.
+
+Ask questions from the terminal using a topic ID returned by the upload endpoint:
+
+```bash
+python -m scripts.ask YOUR_TOPIC_ID
+```
+
+Check which diagrams are selected for common questions:
+
+```bash
+python -m scripts.try_images YOUR_TOPIC_ID
+```
+
+Compare chunk sizes and retrieval-score separation:
+
+```bash
+python -m scripts.calibrate path/to/Sound.pdf
+```
+
+Run the golden-set API evaluation (requires the FastAPI server and Ollama to be running):
+
+```bash
+python -m tests.evaluate path/to/Sound.pdf
+```
+
+The helper scripts do not replace the main web interface; they make extraction, retrieval, and image selection easier to inspect while debugging.
