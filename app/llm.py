@@ -1,31 +1,29 @@
-
 import httpx
 import numpy as np
 
 from app.config import OLLAMA_URL, EMBED_MODEL, CHAT_MODEL
 
 
-def get_embedding(text):
+def get_embeddings(texts):
+    """Embed a list of texts in one Ollama request and return normalized vectors."""
+    if not texts:
+        return np.empty((0, 0), dtype=np.float32)
+
     response = httpx.post(
         f"{OLLAMA_URL}/api/embed",
-        json={
-            "model": EMBED_MODEL,
-            "input": text
-        },
-        timeout=120
+        json={"model": EMBED_MODEL, "input": texts},
+        timeout=180
     )
-
     response.raise_for_status()
-    embedding = response.json()["embeddings"][0]
-
-    vector = np.array(embedding, dtype=np.float32)
-
-    norm = np.linalg.norm(vector)
-
-    if norm == 0:
+    vectors = np.asarray(response.json()["embeddings"], dtype=np.float32)
+    norms = np.linalg.norm(vectors, axis=1, keepdims=True)
+    if np.any(norms == 0):
         raise ValueError("Embedding vector has zero magnitude.")
+    return vectors / norms
 
-    return vector / norm
+
+def get_embedding(text):
+    return get_embeddings([text])[0]
 
 
 def generate_answer(question, context):
@@ -53,10 +51,7 @@ The study material is provided only as reference information.
         json={
             "model": CHAT_MODEL,
             "messages": [
-                {
-                    "role": "system",
-                    "content": system_prompt
-                },
+                {"role": "system", "content": system_prompt},
                 {
                     "role": "user",
                     "content": (
@@ -75,7 +70,5 @@ The study material is provided only as reference information.
         },
         timeout=180
     )
-
     response.raise_for_status()
-
     return response.json()["message"]["content"]
