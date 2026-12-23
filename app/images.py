@@ -61,7 +61,8 @@ def retrieve_images(topic_id, question, answer="", grounded=True):
                 best_image = {
                     "title": item["title"],
                     "filename": item["filename"],
-                    "similarity": round(score, 3)
+                    "similarity": round(score, 3),
+                    "url": f"/data/images/{topic_id}/" + item["filename"]
                 }
 
         if best_image is None or best_score < IMAGE_SIMILARITY_THRESHOLD:
