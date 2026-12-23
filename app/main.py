@@ -159,7 +159,8 @@ async def chat(
     images = retrieve_images(
         topic_id,
         question,
-        result["answer"]
+        result["answer"],
+        grounded=result.get("grounded", False)
     )
 
     result["images"] = images
