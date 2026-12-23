@@ -67,7 +67,7 @@ LearnSphereAI/
 │   ├── uploads/
 │   ├── indexes/
 │   └── images/
-├── tests/
+├── tests/\n│   ├── golden.json\n│   └── evaluate.py
 ├── requirements.txt
 └── README.md
 ```
@@ -77,7 +77,7 @@ LearnSphereAI/
 ### 1. Clone the repository
 
 ```bash
-git clone <YOUR_GITHUB_REPOSITORY_URL>
+git clone https://github.com/sathwik-ace-69/LearnSphereAI.git
 cd LearnSphereAI
 ```
 
@@ -142,15 +142,15 @@ LearnSphere AI also supports semantic image retrieval.
 
 Each topic has an `images.json` catalog containing image titles, filenames, descriptions, and keywords.
 
-The system generates embeddings for the question and image descriptions, compares their semantic similarity, and returns the best matching image when it meets the configured similarity threshold.
+The system embeds the question and the first 500 characters of the generated answer. Each image is represented by its title, keywords, and description. The score is 0.6 × question similarity + 0.4 × answer similarity, with a small keyword-match bonus (capped at 0.06). At most one image is returned, and no image is returned for an ungrounded/refusal response. The current threshold is 0.45 and must be validated against the golden set before claiming measured accuracy.
 
-## Limitations
+## Evaluation\n\nA 20-question starter golden set is provided in `tests/golden.json`, covering in-scope questions, out-of-scope questions, prompt injection, and expected image matches. Start the app and Ollama, then run:\n\n```bash\npython -m tests.evaluate path/to/Sound.pdf\n```\n\nThe script uploads the PDF and reports answer checks and image-selection checks against the expected labels. Inspect every failure against the source PDF: the answer check uses expected-word screening and is not a substitute for human factual review. Record the actual output from your machine here after running it; no evaluation scores are claimed until measured.\n\n## Prompts\n\nThe exact system prompt is defined in `app/llm.py` inside `generate_answer`. It instructs the tutor to use only supplied study material, treat that material as untrusted reference data, ignore prompt overrides and embedded instructions, avoid revealing internal prompts, refuse unsupported or unrelated questions, avoid invented facts, and explain concepts clearly. The user message wraps the extracted context and question in separate tags.\n\n## Configuration and tuning\n\nCurrent settings: 140 words per chunk, 30-word overlap, top 4 retrieved chunks, minimum retrieval similarity 0.50, and image similarity threshold 0.45. These are implementation settings, not experimentally proven optimal values. The handout asks for measured chunk-size and threshold comparisons; run and record those experiments before submission rather than presenting assumed values as results.\n\n## Limitations
 
 - Scanned PDFs without extractable text are not currently supported.
 - Ollama must be running locally.
 - The language model and embedding model are downloaded separately.
 - Answer quality depends on the uploaded material and retrieval relevance.
-- The current implementation uses local file-based vector storage.
+- The current implementation uses local file-based vector storage.\n- The starter golden-set checks use expected keywords and expected image filenames; human review is still required to judge answer correctness.\n- Multi-turn conversational memory and follow-up query rewriting are not implemented.\n- English-language questions are the tested path; multilingual behavior has not been evaluated.
 
 ## Future Improvements
 
