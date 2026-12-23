@@ -2,6 +2,7 @@
 import os
 import uuid
 import json
+import httpx
 
 from fastapi import FastAPI, UploadFile, File, Form, HTTPException
 from fastapi.staticfiles import StaticFiles
@@ -154,17 +155,21 @@ async def chat(
 
     validate_topic_id(topic_id)
 
-    result = answer_question(topic_id, question)
-
-    images = retrieve_images(
-        topic_id,
-        question,
-        result["answer"],
-        grounded=result.get("grounded", False)
-    )
+    try:
+        result = answer_question(topic_id, question)
+        images = retrieve_images(
+            topic_id,
+            question,
+            result["answer"],
+            grounded=result.get("grounded", False)
+        )
+    except (httpx.HTTPError, ValueError, KeyError) as error:
+        raise HTTPException(
+            status_code=503,
+            detail="The local AI service is unavailable or timed out. Check that Ollama is running and the required models are installed."
+        ) from error
 
     result["images"] = images
-
     return result
 
 
