@@ -15,9 +15,23 @@ def retrieve_images(topic_id, question, answer="", grounded=True):
     if not grounded or REFUSAL_TEXT.lower() in answer.lower():
         return []
 
-    catalog_path = os.path.join(DATA_DIR, "images", topic_id, "images.json")
+    topic_dir = os.path.join(DATA_DIR, "images", topic_id)
+    catalog_dir = topic_dir
+    catalog_path = os.path.join(catalog_dir, "images.json")
+
+    # A chapter-wide image catalog may be stored separately from a particular
+    # upload's generated topic ID. Use the first available catalog as fallback.
     if not os.path.exists(catalog_path):
-        return []
+        image_root = os.path.join(DATA_DIR, "images")
+        candidates = [
+            os.path.join(image_root, name)
+            for name in sorted(os.listdir(image_root))
+            if os.path.isfile(os.path.join(image_root, name, "images.json"))
+        ] if os.path.isdir(image_root) else []
+        if not candidates:
+            return []
+        catalog_dir = candidates[0]
+        catalog_path = os.path.join(catalog_dir, "images.json")
 
     try:
         with open(catalog_path, "r", encoding="utf-8") as file:
@@ -62,7 +76,7 @@ def retrieve_images(topic_id, question, answer="", grounded=True):
                     "title": item["title"],
                     "filename": item["filename"],
                     "similarity": round(score, 3),
-                    "url": f"/data/images/{topic_id}/" + item["filename"]
+                    "url": "/data/images/" + os.path.basename(catalog_dir) + "/" + item["filename"]
                 }
 
         if best_image is None or best_score < IMAGE_SIMILARITY_THRESHOLD:
