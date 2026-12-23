@@ -104,7 +104,7 @@ async def upload_pdf(file: UploadFile = File(...)):
             )
 
         embeddings = [
-            get_embedding(chunk["text"]).tolist()
+            get_embedding("search_document: " + chunk["text"]).tolist()
             for chunk in chunks
         ]
 
